@@ -2,17 +2,27 @@
 import requests
 import time
 import sys
+import argparse
+import json
 
-# Track whether any website is down
+parser = argparse.ArgumentParser(
+    description="Python Website Uptime Monitor"
+)
+
+parser.add_argument(
+    "--json",
+    action="store_true",
+    help="Display results in JSON format"
+)
+
+args = parser.parse_args()
+
+results = []
 any_down = False
 
-# Read website URLs
+# Read websites
 with open("sites.txt", "r") as file:
     websites = file.readlines()
-
-print("-" * 85)
-print(f"{'WEBSITE':<45} {'STATUS':<10} {'CODE':<8} {'TIME (ms)':<10}")
-print("-" * 85)
 
 for website in websites:
     url = website.strip()
@@ -21,11 +31,11 @@ for website in websites:
         continue
 
     try:
-        start_time = time.time()
+        start_time = time.perf_counter()
 
         response = requests.get(url, timeout=5)
 
-        end_time = time.time()
+        end_time = time.perf_counter()
 
         response_time = (end_time - start_time) * 1000
 
@@ -35,18 +45,54 @@ for website in websites:
             status = "DOWN"
             any_down = True
 
-        print(f"{url:<45} {status:<10} {response.status_code:<8} {response_time:.2f}")
+        results.append({
+            "website": url,
+            "status": status,
+            "status_code": response.status_code,
+            "response_time_ms": round(response_time, 2)
+        })
 
-    except requests.exceptions.RequestException:
-        print(f"{url:<45} {'DOWN':<10} {'ERROR':<8} {'N/A':<10}")
+    except requests.exceptions.RequestException as error:
+
         any_down = True
 
-print("-" * 85)
+        results.append({
+            "website": url,
+            "status": "DOWN",
+            "status_code": None,
+            "response_time_ms": None,
+            "error": str(error)
+        })
 
-# Return exit code
-if any_down:
-    print("Monitoring completed: Some websites are DOWN.")
-    sys.exit(1)
+# Display results
+if args.json:
+
+    print(json.dumps(results, indent=4))
+
 else:
-    print("Monitoring completed: All websites are UP.")
-    sys.exit(0)
+
+    print("-" * 85)
+    print(f"{'WEBSITE':<45} {'STATUS':<10} {'CODE':<8} {'TIME (ms)':<10}")
+    print("-" * 85)
+
+    for result in results:
+
+        code = result["status_code"]
+        response_time = result["response_time_ms"]
+
+        print(
+            f"{result['website']:<45} "
+            f"{result['status']:<10} "
+            f"{code if code is not None else 'ERROR':<8} "
+            f"{f'{response_time:.2f}' if response_time is not None else 'N/A':<10}"
+        )
+
+    print("-" * 85)
+
+    if any_down:
+        print("Monitoring completed: Some websites are DOWN.")
+    else:
+        print("Monitoring completed: All websites are UP.")
+
+# Exit code
+sys.exit(1 if any_down else 0)
