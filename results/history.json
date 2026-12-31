@@ -299,5 +299,48 @@
         "status_code": null,
         "response_time_ms": null,
         "error": "HTTPSConnectionPool(host='this-website-does-not-exist-12345.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist-12345.com', port=443): Failed to resolve 'this-website-does-not-exist-12345.com' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "checked_at": "2026-12-31T21:40:13.877939+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 68.36
+    },
+    {
+        "checked_at": "2026-12-31T21:40:13.877939+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 67.77
+    },
+    {
+        "checked_at": "2026-12-31T21:40:13.877939+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 160.62
+    },
+    {
+        "checked_at": "2026-12-31T21:40:13.877939+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 30.57
+    },
+    {
+        "checked_at": "2026-12-31T21:40:13.877939+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 216.73
+    },
+    {
+        "checked_at": "2026-12-31T21:40:13.877939+00:00",
+        "website": "https://this-website-does-not-exist-12345.com",
+        "status": "DOWN",
+        "status_code": null,
+        "response_time_ms": null,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist-12345.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist-12345.com', port=443): Failed to resolve 'this-website-does-not-exist-12345.com' ([Errno -2] Name or service not known)\"))"
     }
 ]
